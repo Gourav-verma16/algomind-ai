@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_header, playback, code_panel, tutor_chat %}
+{% block title %}BFS{% endblock %}
+{% block content %}
+{{ page_header("Breadth First Search", "Build a graph, pick a start node and watch the queue decide what happens next.", topics.graph) }}
+
+<div class="visualizer">
+  <div class="stage-column">
+    <div class="toolbar" role="group" aria-label="Editing mode">
+      {% for mode, label in [('move','Move'), ('node','Add node'), ('edge','Add edge'), ('start','Set start'), ('end','Set destination'), ('delete','Delete')] %}
+      <button type="button" data-mode="{{ mode }}" aria-pressed="{{ 'true' if mode == 'move' else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    <p class="muted" id="mode-help"></p>
+    <svg id="graph-svg" class="stage" viewBox="0 0 700 420" role="img" aria-label="Graph"></svg>
+    <ul class="legend">
+      <li><span class="swatch unvisited"></span>Unvisited</li>
+      <li><span class="swatch queued"></span>In queue</li>
+      <li><span class="swatch current"></span>Current</li>
+      <li><span class="swatch done"></span>Visited</li>
+      <li><span class="swatch path"></span>Shortest path</li>
+    </ul>
+    <p class="notice error" id="error" role="alert" hidden></p>
+    <div class="inputs">
+      <label>Start <select id="start"></select></label>
+      <label>Destination <select id="end"></select></label>
+      <button type="button" id="run" class="primary">Run BFS</button>
+    </div>
+    {{ playback() }}
+    <section class="panel">
+      <h2>Custom graph</h2>
+      <label for="graph-text">Edges as <code>A-B</code>, lone nodes as <code>E</code>, separated by commas</label>
+      <textarea id="graph-text" rows="3" spellcheck="false"></textarea>
+      <div class="inputs">
+        <button type="button" id="load">Load graph</button>
+        <button type="button" data-sample="connected">Connected sample</button>
+        <button type="button" data-sample="split">Disconnected sample</button>
+        <button type="button" id="clear-graph">Clear graph</button>
+      </div>
+    </section>
+  </div>
+  <div class="side-column">
+    <section class="panel">
+      <h2>Queue (front on the left)</h2>
+      <div class="chips" id="queue"></div>
+      <h2>Traversal order</h2>
+      <div class="chips" id="order"></div>
+      <h2>Visited set</h2>
+      <div class="chips" id="visited"></div>
+      <h2>Shortest path</h2>
+      <p id="path" class="muted">Choose a destination and run BFS.</p>
+    </section>
+    {{ code_panel() }}
+  </div>
+</div>
+{{ tutor_chat("graph") }}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/controls.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+<script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+{% endblock %}

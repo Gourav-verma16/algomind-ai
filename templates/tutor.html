@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_header, tutor_chat %}
+{% block title %}AI tutor{% endblock %}
+{% block content %}
+{{ page_header("AI tutor", "Ask about the last run you viewed. The tutor receives that run from the Python engine.") }}
+<div class="inputs">
+  <label>Algorithm
+    <select id="tutor-topic">
+      {% for key, topic in topics.items() %}<option value="{{ key }}">{{ topic.title }}</option>{% endfor %}
+    </select>
+  </label>
+  <a id="open-visualizer" class="button" href="{{ url_for('main.graph') }}">Open its visualizer</a>
+</div>
+{{ tutor_chat("graph") }}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+{% endblock %}

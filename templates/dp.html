@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_header, playback, code_panel, tutor_chat %}
+{% block title %}Fibonacci{% endblock %}
+{% block content %}
+{{ page_header("Fibonacci by tabulation", "Fill the table from the bottom up. Every new value reuses two that are already stored.", topics.dp) }}
+
+<div class="visualizer">
+  <div class="stage-column">
+    <form class="inputs" id="dp-form">
+      <label>n (0 to 50) <input type="number" id="n" min="0" max="50" value="10" required></label>
+      <button class="primary">Build table</button>
+    </form>
+    <p class="notice error" id="error" role="alert" hidden></p>
+    <div class="stage dp-stage"><ol class="dp-table" id="table" start="0"></ol></div>
+    <ul class="legend">
+      <li><span class="swatch source"></span>Values being read</li>
+      <li><span class="swatch current"></span>Value being written</li>
+      <li><span class="swatch done"></span>Stored</li>
+    </ul>
+    <p class="answer" id="answer"></p>
+    {{ playback() }}
+  </div>
+  <div class="side-column">
+    {{ code_panel() }}
+    <section class="panel">
+      <h2>Why reuse works</h2>
+      <p>F(i) depends only on F(i−1) and F(i−2). Filling the table from index 0 upwards means both are already there when index i needs them, so each value is computed exactly once.</p>
+    </section>
+  </div>
+</div>
+
+<section class="panel table-wrap">
+  <h2 id="compare-title">Three ways to compute it</h2>
+  <table>
+    <thead><tr><th>Approach</th><th>Time</th><th>Space</th><th>Work for this n</th><th>Idea</th></tr></thead>
+    <tbody id="comparison"></tbody>
+  </table>
+</section>
+{{ tutor_chat("dp") }}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/controls.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dp.js') }}"></script>
+{% endblock %}

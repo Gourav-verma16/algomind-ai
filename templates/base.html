@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ session['csrf_token'] }}">
+  <title>{% block title %}Dashboard{% endblock %} | AlgoMind AI</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/visualizer.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('main.index') }}">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="28" height="28">
+      AlgoMind AI
+    </a>
+    <nav aria-label="Main">
+      {% for endpoint, label in [
+        ('main.index', 'Dashboard'), ('main.graph', 'Graph: BFS'),
+        ('main.dp', 'Dynamic programming'), ('main.tree', 'Binary search tree'),
+        ('main.tutor', 'AI tutor'), ('main.quiz', 'Quiz'),
+        ('main.progress', 'Progress')] %}
+      <a href="{{ url_for(endpoint) }}"
+         {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <p class="ai-status">
+      {% if ai_name %}AI model: {{ ai_name }}{% else %}AI is not configured. Visualizers and built-in quizzes still work.{% endif %}
+    </p>
+  </aside>
+  <main id="content">{% block content %}{% endblock %}</main>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

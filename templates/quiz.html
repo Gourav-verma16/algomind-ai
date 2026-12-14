@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_header %}
+{% block title %}Quiz{% endblock %}
+{% block content %}
+{{ page_header("Practice quiz", "Generate a set of questions, answer them, and get your score saved.") }}
+<form class="inputs panel" id="quiz-form">
+  <label>Category
+    <select name="topic">
+      <option value="graph">Graph</option>
+      <option value="dp">Dynamic programming</option>
+      <option value="tree">Tree</option>
+    </select>
+  </label>
+  <label>Difficulty
+    <select name="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+  </label>
+  <label>Questions
+    <select name="count"><option>5</option><option>10</option></select>
+  </label>
+  <button class="primary">Generate quiz</button>
+</form>
+<p class="loading" id="loading" hidden>Generating questions…</p>
+<p class="notice error" id="error" role="alert" hidden></p>
+<p class="notice" id="source" hidden></p>
+<section class="panel result" id="result" tabindex="-1" hidden></section>
+<form id="answers" hidden>
+  <ol class="questions" id="questions"></ol>
+  <button class="primary" id="submit">Submit answers</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

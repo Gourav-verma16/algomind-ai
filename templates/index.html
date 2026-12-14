@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <h1>Welcome to AlgoMind AI</h1>
+  <p>Run an algorithm one step at a time, ask about what you see, then test yourself.</p>
+</header>
+
+<div class="cards">
+  {% for stats in progress.topics %}
+  {% set topic = topics[stats.topic] %}
+  <article class="card card-{{ stats.topic }}">
+    <img src="{{ url_for('static', filename='images/' ~ stats.topic ~ '.svg') }}" alt="" width="220" height="110">
+    <h2>{{ topic.title }}</h2>
+    <p>{{ topic.summary }}</p>
+    <label class="milestones">Progress: {{ stats.milestones }} of 3
+      <progress max="3" value="{{ stats.milestones }}"></progress>
+    </label>
+    <a class="button primary" href="{{ url_for(topic.page) }}">Open visualizer</a>
+  </article>
+  {% endfor %}
+</div>
+<p class="muted">Each topic has three milestones: open it, watch a run to the end, and score 60% or more on a quiz.</p>
+
+<section class="panel">
+  <h2>Your statistics</h2>
+  {% set totals = progress.totals %}
+  <dl class="stats">
+    <div><dt>Visualizers opened</dt><dd>{{ totals.opened }}</dd></div>
+    <div><dt>Runs completed</dt><dd>{{ totals.completed }}</dd></div>
+    <div><dt>Quiz attempts</dt><dd>{{ totals.attempts }}</dd></div>
+    <div><dt>Correct answers</dt><dd>{{ totals.correct }} of {{ totals.answered }}</dd></div>
+  </dl>
+</section>
+
+<div class="split">
+  <section class="panel">
+    <h2>Recent activity</h2>
+    {% if progress.recent %}
+    <ul class="activity">
+      {% for event in progress.recent[:5] %}
+      <li><span>{{ event.text }}</span><time datetime="{{ event.at }}">{{ event.at }}</time></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">Nothing yet. Open a visualizer to start.</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>What to do next</h2>
+    <ul>
+      {% for item in progress.recommendations %}
+      <li><a href="{{ url_for(topics[item.topic].page) }}">{{ item.text }}</a></li>
+      {% else %}
+      <li>You are on track. Try a harder quiz.</li>
+      {% endfor %}
+    </ul>
+    <p class="actions">
+      <a class="button" href="{{ url_for('main.tutor') }}">Ask the AI tutor</a>
+      <a class="button" href="{{ url_for('main.quiz') }}">Take a quiz</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

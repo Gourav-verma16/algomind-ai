@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import page_header, playback, code_panel, tutor_chat %}
+{% block title %}Binary search tree{% endblock %}
+{% block content %}
+{{ page_header("Binary Search Tree", "Smaller values go left, larger values go right. Insert, search and traverse to see the rule at work.", topics.tree) }}
+
+<div class="visualizer">
+  <div class="stage-column">
+    <form class="inputs" id="insert-form">
+      <label>Numbers to insert <input id="insert-values" value="50, 30, 70, 20, 40, 60, 80" autocomplete="off"></label>
+      <button class="primary">Insert</button>
+      <button type="button" id="clear-tree">Clear tree</button>
+    </form>
+    <form class="inputs" id="search-form">
+      <label>Number to find <input id="target" type="number" min="-999" max="999" value="60"></label>
+      <button>Search</button>
+    </form>
+    <div class="inputs" role="group" aria-label="Traversals">
+      <button type="button" data-traverse="inorder">Inorder</button>
+      <button type="button" data-traverse="preorder">Preorder</button>
+      <button type="button" data-traverse="postorder">Postorder</button>
+    </div>
+    <p class="notice error" id="error" role="alert" hidden></p>
+    <div class="stage tree-stage"><svg id="tree-svg" role="img" aria-label="Binary search tree"></svg></div>
+    <ul class="legend">
+      <li><span class="swatch selected"></span>Current node</li>
+      <li><span class="swatch done"></span>Already output</li>
+      <li><span class="swatch path"></span>Parent to child path</li>
+    </ul>
+    {{ playback() }}
+  </div>
+  <div class="side-column">
+    <section class="panel">
+      <h2>Traversal order</h2>
+      <div class="chips" id="order"></div>
+      <h2>Tree structure</h2>
+      <pre id="structure"></pre>
+    </section>
+    {{ code_panel() }}
+  </div>
+</div>
+{{ tutor_chat("tree") }}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/controls.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tree.js') }}"></script>
+{% endblock %}

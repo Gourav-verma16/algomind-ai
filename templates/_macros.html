@@ -1,0 +1,62 @@
+{% macro page_header(title, lead, topic=None) %}
+<header class="page-header">
+  <h1>{{ title }}</h1>
+  <p>{{ lead }}</p>
+  {% if topic %}
+  <dl class="complexity">
+    <div><dt>Time</dt><dd>{{ topic.time }}</dd></div>
+    <div><dt>Space</dt><dd>{{ topic.space }}</dd></div>
+  </dl>
+  {% endif %}
+</header>
+{% endmacro %}
+
+{% macro playback() %}
+<div class="playback">
+  <p class="step-message" id="step-message" aria-live="polite">Run the algorithm to see each step.</p>
+  <input type="range" id="scrubber" min="0" max="0" value="0" aria-label="Step position">
+  <div class="playback-row">
+    <button type="button" id="play" class="primary">Play</button>
+    <button type="button" id="pause">Pause</button>
+    <button type="button" id="prev">Previous step</button>
+    <button type="button" id="next">Next step</button>
+    <button type="button" id="reset">Reset</button>
+    <label>Speed
+      <select id="speed">
+        <option value="1800">0.5×</option>
+        <option value="900" selected>1×</option>
+        <option value="450">2×</option>
+        <option value="220">4×</option>
+      </select>
+    </label>
+    <span class="step-count" id="step-count">Step 0 of 0</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro code_panel() %}
+<section class="panel">
+  <h2>Code for this step</h2>
+  <ol class="code" id="code"></ol>
+</section>
+{% endmacro %}
+
+{% macro tutor_chat(topic) %}
+<section class="panel tutor" id="tutor" data-topic="{{ topic }}">
+  <div class="panel-head">
+    <h2>AI tutor</h2>
+    <button type="button" data-clear>Clear chat</button>
+  </div>
+  <p class="muted" data-context>No run is loaded.</p>
+  <div class="chat-log" data-log aria-live="polite"></div>
+  <p class="loading" data-loading hidden>The tutor is thinking…</p>
+  <p class="notice error" data-error role="alert" hidden></p>
+  <div class="suggestions" data-suggestions></div>
+  <form data-form>
+    <label class="visually-hidden" for="question">Your question</label>
+    <input id="question" name="question" maxlength="500" autocomplete="off"
+           placeholder="Ask about this algorithm or the current step">
+    <button class="primary">Ask</button>
+  </form>
+</section>
+{% endmacro %}

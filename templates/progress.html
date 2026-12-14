@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h1>Your progress</h1>
+  <p>Read from the SQLite database for this browser.</p>
+</header>
+{% set totals = progress.totals %}
+<section class="panel">
+  <h2>Overall quiz performance</h2>
+  {% if totals.answered %}
+  <p><strong>{{ totals.accuracy }}%</strong>: {{ totals.correct }} correct out of {{ totals.answered }} questions in {{ totals.attempts }} quiz attempt(s).</p>
+  {% else %}
+  <p class="muted">No quiz attempts yet. <a href="{{ url_for('main.quiz') }}">Take one</a>.</p>
+  {% endif %}
+</section>
+
+<section class="panel table-wrap">
+  <h2>By topic</h2>
+  <table>
+    <thead><tr><th>Topic</th><th>Opened</th><th>Runs completed</th><th>Quizzes</th><th>Correct</th><th>Accuracy</th></tr></thead>
+    <tbody>
+      {% for t in progress.topics %}
+      <tr>
+        <th scope="row">{{ t.title }}</th><td>{{ t.opened }}</td><td>{{ t.completed }}</td>
+        <td>{{ t.attempts }}</td><td>{{ t.correct }} of {{ t.answered }}</td>
+        <td>{% if t.accuracy is none %}No data{% else %}{{ t.accuracy }}%{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<div class="split">
+  <section class="panel">
+    <h2>Recommendations</h2>
+    <ul>
+      {% for item in progress.recommendations %}
+      <li><a href="{{ url_for(topics[item.topic].page) }}">{{ item.text }}</a></li>
+      {% else %}
+      <li>You are on track. Try a harder quiz.</li>
+      {% endfor %}
+    </ul>
+    <p class="muted">These come from fixed rules, not a trained model: a topic is flagged when accuracy is below 60% after at least 5 answers.</p>
+  </section>
+  <section class="panel">
+    <h2>Recently studied</h2>
+    <ul class="activity">
+      {% for event in progress.recent %}
+      <li><span>{{ event.text }}</span><time datetime="{{ event.at }}">{{ event.at }}</time></li>
+      {% else %}
+      <li class="muted">Nothing yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}
